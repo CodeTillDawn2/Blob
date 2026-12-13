@@ -1,5 +1,0 @@
-﻿[BreadInterface]
-public interface IAmImmuneToTargetingByTentacles
-{
-
-}
