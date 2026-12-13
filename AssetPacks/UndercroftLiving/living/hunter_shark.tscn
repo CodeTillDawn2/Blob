@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/hunter_shark.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/hunter_shark_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/hunter_shark_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(2.042860,2.390078,2.944000)
+
+[node name="HunterShark" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 4.6
+species = "Hunter Shark"
+archetype = "fish"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 54
+power = 8
+floor_snap_length = 0.50600
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.195039,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

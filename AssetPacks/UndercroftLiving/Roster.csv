@@ -1,0 +1,179 @@
+Species,CR,Span,Rig,Bones,Weighted,Behavior,Key
+Bugbear Warrior,1,2.08,folk,12,11,Predator,bugbear_warrior
+Goblin Boss,1,1.31,folk,12,10,Guard,goblin_boss
+Goblin Minion,1/8,1.01,folk,12,11,Predator,goblin_minion
+Goblin Warrior,1/4,1.13,folk,12,10,Guard,goblin_warrior
+Hobgoblin Warrior,1/2,1.82,folk,12,11,Guard,hobgoblin_warrior
+Kobold Warrior,1/8,0.94,folk,13,11,Predator,kobold_warrior
+Allosaurus,2,5.9,beast,9,7,Predator,allosaurus
+Animated Armor,1,1.8,folk,12,10,Guard,animated_armor
+Animated Flying Sword,1/4,1.0,relic,6,5,Predator,animated_flying_sword
+Animated Rug of Smothering,2,2.0,relic,6,5,Predator,animated_rug_of_smothering
+Ankheg,2,3.0,crawler,17,16,Predator,ankheg
+Ape,1/2,1.61,beast,14,12,Predator,ape
+Awakened Shrub,0,0.84,plant,4,3,Ambush,awakened_shrub
+Awakened Tree,2,5.0,plant,4,3,Ambush,awakened_tree
+Axe Beak,1/4,2.2,bird,7,5,Predator,axe_beak
+Azer Sentinel,2,1.45,folk,12,10,Predator,azer_sentinel
+Baboon,0,0.81,beast,14,12,Timid,baboon
+Badger,0,0.62,beast,14,13,Timid,badger
+Bandit,1/8,1.72,folk,12,10,Predator,bandit
+Bandit Captain,2,1.88,folk,12,11,Predator,bandit_captain
+Basilisk,3,2.25,beast,19,18,Predator,basilisk
+Bat,0,0.33,bird,6,5,Timid,bat
+Berserker,2,1.98,folk,12,11,Predator,berserker
+Black Bear,1/2,1.87,beast,11,10,Predator,black_bear
+Black Dragon Wyrmling,2,1.9,dragon,13,10,Predator,black_dragon_wyrmling
+Blink Dog,1/4,1.35,beast,14,12,Predator,blink_dog
+Blood Hawk,1/8,1.03,bird,7,5,Predator,blood_hawk
+Boar,1/4,1.27,beast,12,11,Predator,boar
+Brass Dragon Wyrmling,1,1.53,dragon,13,10,Predator,brass_dragon_wyrmling
+Bronze Dragon Wyrmling,2,1.69,dragon,13,10,Predator,bronze_dragon_wyrmling
+Brown Bear,1,2.35,beast,11,10,Predator,brown_bear
+Camel,1/8,2.7,beast,14,12,Predator,camel
+Cat,0,0.55,beast,14,12,Timid,cat
+Centaur Trooper,2,2.45,beast,14,13,Neutral,centaur_trooper
+Cockatrice,1/2,1.25,bird,8,7,Predator,cockatrice
+Commoner,0,1.69,folk,12,11,Timid,commoner
+Constrictor Snake,1/4,0.98,coil,6,4,Predator,constrictor_snake
+Copper Dragon Wyrmling,1,1.6,dragon,13,10,Predator,copper_dragon_wyrmling
+Crab,0,0.33,crawler,17,16,Timid,crab
+Crocodile,1/2,3.2,beast,13,11,Predator,crocodile
+Cultist,1/8,1.71,folk,12,11,Predator,cultist
+Cultist Fanatic,2,1.88,folk,12,11,Predator,cultist_fanatic
+Darkmantle,1/2,1.0,tentacle,10,9,Predator,darkmantle
+Death Dog,1,1.9,beast,14,13,Predator,death_dog
+Deer,0,1.55,beast,14,12,Timid,deer
+Dire Wolf,1,2.55,beast,14,12,Predator,dire_wolf
+Draft Horse,1/4,2.5,beast,14,13,Timid,draft_horse
+Dretch,1/4,0.96,folk,12,11,Predator,dretch
+Druid,2,1.85,folk,12,11,Neutral,druid
+Dryad,1,1.71,folk,12,11,Neutral,dryad
+Dust Mephit,1/2,0.96,wingfolk,14,13,Predator,dust_mephit
+Eagle,0,1.75,bird,7,5,Timid,eagle
+Elk,1/4,2.24,beast,14,12,Timid,elk
+Ettercap,2,2.08,folk,12,11,Predator,ettercap
+Flying Snake,1/8,0.48,bird,8,7,Predator,flying_snake
+Frog,0,0.12,frog,9,8,Timid,frog
+Gargoyle,2,2.35,wingfolk,14,13,Predator,gargoyle
+Gelatinous Cube,2,3.0,ooze,4,3,Predator,gelatinous_cube
+Ghast,2,1.79,folk,12,11,Predator,ghast
+Ghoul,1,1.6,folk,12,11,Predator,ghoul
+Giant Badger,1/4,1.6,beast,14,13,Timid,giant_badger
+Giant Bat,1/4,2.5,bird,6,5,Predator,giant_bat
+Giant Boar,2,2.9,beast,12,11,Predator,giant_boar
+Giant Centipede,1/4,0.64,giant_centipede,5,4,Predator,giant_centipede
+Giant Constrictor Snake,2,3.96,coil,6,4,Predator,giant_constrictor_snake
+Giant Crab,1/8,1.74,crawler,17,16,Predator,giant_crab
+Giant Eagle,1,4.3,bird,7,5,Predator,giant_eagle
+Giant Elk,2,4.16,beast,14,12,Predator,giant_elk
+Giant Fire Beetle,0,0.32,crawler,13,12,Timid,giant_fire_beetle
+Giant Frog,1/4,1.05,frog,9,8,Timid,giant_frog
+Giant Goat,1/2,2.8,beast,14,12,Timid,giant_goat
+Giant Hyena,1,2.45,beast,14,13,Predator,giant_hyena
+Giant Lizard,1/4,2.75,beast,13,11,Predator,giant_lizard
+Giant Octopus,1,4.9,tentacle,10,9,Predator,giant_octopus
+Giant Owl,1/4,3.7,bird,7,5,Predator,giant_owl
+Giant Rat,1/8,0.82,rat,14,9,Timid,giant_rat
+Giant Seahorse,1/2,2.6,fish,5,4,Predator,giant_seahorse
+Giant Spider,1,1.8,crawler,19,18,Predator,giant_spider
+Giant Toad,1,2.3,frog,9,8,Predator,giant_toad
+Giant Venomous Snake,1/4,1.6,coil,6,4,Predator,giant_venomous_snake
+Giant Vulture,1,4.54,bird,7,5,Predator,giant_vulture
+Giant Wasp,1/2,1.1,bird,6,4,Predator,giant_wasp
+Giant Weasel,1/8,1.49,beast,13,11,Predator,giant_weasel
+Giant Wolf Spider,1/4,1.12,crawler,19,18,Predator,giant_wolf_spider
+Gibbering Mouther,2,1.37,ooze,4,3,Predator,gibbering_mouther
+Gnoll Warrior,1/2,2.14,folk,12,11,Predator,gnoll_warrior
+Goat,0,1.27,beast,14,12,Timid,goat
+Gray Ooze,1/2,1.6,ooze,4,3,Predator,gray_ooze
+Green Dragon Wyrmling,2,2.1,dragon,13,10,Predator,green_dragon_wyrmling
+Grick,2,2.45,tentacle,10,9,Predator,grick
+Griffon,2,3.8,wingbeast,14,13,Predator,griffon
+Grimlock,1/4,1.65,folk,12,11,Predator,grimlock
+Guard,1/8,1.84,folk,12,10,Guard,guard
+Harpy,1,2.3,wingfolk,14,13,Predator,harpy
+Hawk,0,0.86,bird,7,5,Timid,hawk
+Hippogriff,1,3.53,wingbeast,14,13,Predator,hippogriff
+Homunculus,0,0.44,wingfolk,14,13,Timid,homunculus
+Hunter Shark,2,4.6,fish,5,4,Predator,hunter_shark
+Hydra,8,5.4,hydra,20,16,Predator,hydra
+Hyena,0,1.44,beast,14,13,Timid,hyena
+Ice Mephit,1/2,0.89,wingfolk,14,13,Predator,ice_mephit
+Imp,1,0.69,wingfolk,16,15,Predator,imp
+Jackal,0,0.98,beast,14,12,Timid,jackal
+Lemure,0,0.96,ghost,6,4,Timid,lemure
+Lion,1,2.21,beast,14,12,Predator,lion
+Lizard,0,0.31,beast,13,11,Timid,lizard
+Magma Mephit,1/2,0.99,wingfolk,14,13,Predator,magma_mephit
+Magmin,1/2,1.02,folk,12,11,Predator,magmin
+Mastiff,1/8,1.0,beast,14,12,Predator,mastiff
+Merfolk Skirmisher,1/8,1.72,mer,11,8,Predator,merfolk_skirmisher
+Merrow,2,3.05,mer,11,9,Predator,merrow
+Mimic,2,1.2,mimic,4,3,Ambush,mimic
+Minotaur Skeleton,2,2.8,folk,12,10,Predator,minotaur_skeleton
+Mule,1/8,2.04,beast,14,13,Predator,mule
+Noble,1/8,1.8,folk,12,10,Neutral,noble
+Ochre Jelly,2,2.68,ooze,4,3,Predator,ochre_jelly
+Octopus,0,1.21,tentacle,10,9,Timid,octopus
+Ogre,2,3.21,folk,12,11,Predator,ogre
+Ogre Zombie,2,3.29,folk,12,11,Predator,ogre_zombie
+Owl,0,1.32,bird,7,5,Timid,owl
+Panther,1/4,1.93,beast,14,12,Predator,panther
+Pegasus,2,4.5,wingbeast,14,13,Predator,pegasus
+Piranha,0,0.21,fish,5,4,Timid,piranha
+Pirate,1,1.75,folk,12,11,Predator,pirate
+Plesiosaurus,2,5.5,fish,5,4,Predator,plesiosaurus
+Polar Bear,2,2.7,beast,11,10,Predator,polar_bear
+Pony,1/8,1.75,beast,14,13,Timid,pony
+Priest,2,1.91,folk,12,11,Neutral,priest
+Priest Acolyte,1/4,1.65,folk,12,11,Predator,priest_acolyte
+Pseudodragon,1/4,0.75,dragon,13,10,Predator,pseudodragon
+Pteranodon,1/4,4.0,bird,7,5,Predator,pteranodon
+Quasit,1,0.67,wingfolk,14,13,Predator,quasit
+Rat,0,0.27,rat,14,9,Timid,rat
+Raven,0,1.12,bird,7,5,Timid,raven
+Reef Shark,1/2,1.71,fish,5,4,Predator,reef_shark
+Rhinoceros,2,3.8,beast,11,10,Predator,rhinoceros
+Riding Horse,1/4,2.41,beast,14,13,Predator,riding_horse
+Rust Monster,1/2,1.5,crawler,17,16,Predator,rust_monster
+Saber-Toothed Tiger,2,2.58,beast,14,13,Predator,saber-toothed_tiger
+Sahuagin Warrior,1/2,1.88,mer,11,9,Predator,sahuagin_warrior
+Satyr,1/2,1.63,folk,12,11,Predator,satyr
+Scorpion,0,0.26,crawler,22,19,Timid,scorpion
+Scout,1/2,1.73,folk,12,11,Neutral,scout
+Sea Hag,2,1.9,folk,12,11,Predator,sea_hag
+Seahorse,0,0.18,fish,5,4,Timid,seahorse
+Shadow,1/2,1.6,ghost,9,8,Predator,shadow
+Shrieker Fungus,0,1.28,plant,4,3,Ambush,shrieker_fungus
+Silver Dragon Wyrmling,2,2.1,dragon,13,10,Predator,silver_dragon_wyrmling
+Skeleton,1/4,1.71,folk,12,10,Guard,skeleton
+Specter,1,1.92,ghost,9,8,Predator,specter
+Sphinx of Wonder,1,0.68,wingbeast,14,13,Predator,sphinx_of_wonder
+Spider,0,0.107,crawler,19,18,Timid,spider
+Sprite,1/4,0.31,wingfolk,14,13,Predator,sprite
+Spy,1,1.7,folk,12,11,Predator,spy
+Steam Mephit,1/4,1.01,wingfolk,14,13,Predator,steam_mephit
+Stirge,1/8,0.39,bird,9,7,Predator,stirge
+Swarm of Bats,1/4,1.45,swarm,9,7,Predator,swarm_of_bats
+Swarm of Insects,1/2,0.89,swarm,9,7,Predator,swarm_of_insects
+Swarm of Piranhas,1,1.45,swarm,9,7,Predator,swarm_of_piranhas
+Swarm of Rats,1/4,1.41,swarm,9,7,Predator,swarm_of_rats
+Swarm of Ravens,1/4,1.81,swarm,9,7,Predator,swarm_of_ravens
+Swarm of Venomous Snakes,2,2.31,swarm,9,7,Predator,swarm_of_venomous_snakes
+Tiger,1,2.53,beast,14,13,Predator,tiger
+Tough,1/2,1.85,folk,12,11,Predator,tough
+Troll Limb,1/2,0.78,troll_limb,4,3,Predator,troll_limb
+Venomous Snake,1/8,0.65,coil,6,4,Predator,venomous_snake
+Violet Fungus,1/4,1.46,plant,4,3,Ambush,violet_fungus
+Vulture,0,2.32,bird,7,5,Timid,vulture
+Warhorse,1/2,2.53,beast,14,13,Predator,warhorse
+Warhorse Skeleton,1/2,2.42,beast,14,13,Predator,warhorse_skeleton
+Warrior Infantry,1/8,1.87,folk,12,10,Guard,warrior_infantry
+Weasel,0,0.38,beast,13,11,Timid,weasel
+Wererat,2,1.45,folk,12,11,Predator,wererat
+White Dragon Wyrmling,2,2.04,dragon,13,10,Predator,white_dragon_wyrmling
+Will-o'-Wisp,2,0.34,relic,4,3,Predator,will-o-wisp
+Wolf,1/4,1.5,beast,14,12,Predator,wolf
+Worg,1/2,2.03,beast,14,12,Predator,worg
+Zombie,1/4,1.76,folk,12,11,Predator,zombie

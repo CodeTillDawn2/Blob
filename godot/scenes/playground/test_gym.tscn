@@ -1,0 +1,325 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/test_gym_controller.gd" id="1_gym"]
+[ext_resource type="PackedScene" path="res://scenes/hero/gelatinous_hero.tscn" id="2_hero"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hero_hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/world/jail_bar_grate.gd" id="4_grate"]
+[ext_resource type="Script" path="res://scripts/world/slime_tube_conduit.gd" id="5_tube"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.05, 0.08, 0.12, 1)
+sky_horizon_color = Color(0.11, 0.16, 0.18, 1)
+ground_bottom_color = Color(0.03, 0.04, 0.05, 1)
+ground_horizon_color = Color(0.09, 0.12, 0.14, 1)
+
+[sub_resource type="Sky" id="Sky_dungeon"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_dungeon"]
+background_mode = 2
+sky = SubResource("Sky_dungeon")
+ambient_light_source = 2
+ambient_light_color = Color(0.24, 0.34, 0.36, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.07, 0.11, 0.12, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.16, 0.18, 0.2, 1)
+roughness = 0.82
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.25, 0.26, 0.29, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sandstone"]
+albedo_color = Color(0.36, 0.31, 0.25, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iron"]
+albedo_color = Color(0.18, 0.2, 0.22, 1)
+metallic = 0.78
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moss_climb"]
+albedo_color = Color(0.2, 0.34, 0.26, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.75
+
+[sub_resource type="Curve3D" id="Curve3D_pipe"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, -1.2, 0, 0.35, 0, 0, -0.8, 1.0, 0, 0.8, -1.0, 1.2, 1.55, -2.5, 0, 0, 1.2, 0, 0, 0, 0, 2.75, -5.0),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="TestGym" type="Node3D"]
+script = ExtResource("1_gym")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dungeon")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.84, -0.36, 0.41, 0, 0.75, 0.66, -0.54, -0.56, 0.63, 0, 14, 0)
+light_color = Color(0.86, 0.94, 0.98, 1)
+light_energy = 1.05
+shadow_enabled = true
+
+[node name="TorchCrack" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.5)
+light_color = Color(1, 0.72, 0.38, 1)
+light_energy = 2.6
+omni_range = 12.0
+
+[node name="TorchGate" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.6, -5.0)
+light_color = Color(1, 0.68, 0.34, 1)
+light_energy = 2.4
+omni_range = 12.0
+
+[node name="TorchClimb" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.5, -5.5)
+light_color = Color(0.68, 0.95, 0.78, 1)
+light_energy = 2.5
+omni_range = 14.0
+
+[node name="GelatinousHero" parent="." instance=ExtResource("2_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 2.5)
+
+[node name="HeroHUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PreyContainer" type="Node3D" parent="."]
+
+[node name="DungeonGeometry" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2)
+use_collision = true
+size = Vector3(36, 1, 36)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="PerimeterNorth" type="CSGBox3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -20)
+use_collision = true
+size = Vector3(36, 6, 1)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="PerimeterSouth" type="CSGBox3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 16)
+use_collision = true
+size = Vector3(36, 6, 1)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="PerimeterWest" type="CSGBox3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3, -2)
+use_collision = true
+size = Vector3(1, 6, 36)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="PerimeterEast" type="CSGBox3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3, -2)
+use_collision = true
+size = Vector3(1, 6, 36)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="Zone1_NarrowCrack" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+
+[node name="CrackWallLeft" type="CSGBox3D" parent="DungeonGeometry/Zone1_NarrowCrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, 2.2, 0)
+use_collision = true
+size = Vector3(3.0, 4.4, 3.2)
+material = SubResource("StandardMaterial3D_sandstone")
+
+[node name="CrackWallRight" type="CSGBox3D" parent="DungeonGeometry/Zone1_NarrowCrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.78, 2.2, 0)
+use_collision = true
+size = Vector3(3.0, 4.4, 3.2)
+material = SubResource("StandardMaterial3D_sandstone")
+
+[node name="CrackSign" type="Label3D" parent="DungeonGeometry/Zone1_NarrowCrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 1.7)
+text = "NARROW CRACK (0.56m)
+Hold SHIFT to SLIP Through"
+font_size = 42
+modulate = Color(0.55, 1, 0.82, 1)
+
+[node name="Zone2_LowGate" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -6.5)
+
+[node name="GatePillarLeft" type="CSGBox3D" parent="DungeonGeometry/Zone2_LowGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.0, 0)
+use_collision = true
+size = Vector3(1.2, 4.0, 2.6)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="GatePillarRight" type="CSGBox3D" parent="DungeonGeometry/Zone2_LowGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.0, 0)
+use_collision = true
+size = Vector3(1.2, 4.0, 2.6)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="PortcullisBeam" type="CSGBox3D" parent="DungeonGeometry/Zone2_LowGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
+use_collision = true
+size = Vector3(4.0, 3.52, 2.2)
+material = SubResource("StandardMaterial3D_iron")
+
+[node name="GateSign" type="Label3D" parent="DungeonGeometry/Zone2_LowGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 1.4)
+text = "LOW PORTCULLIS (0.48m gap)
+Hold CTRL / C to FLATTEN Under"
+font_size = 42
+modulate = Color(0.62, 0.92, 1, 1)
+
+[node name="Zone3_ClimbingSteps" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -5.5)
+
+[node name="Step1" type="CSGBox3D" parent="DungeonGeometry/Zone3_ClimbingSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 3.2)
+use_collision = true
+size = Vector3(4.4, 0.7, 2.2)
+material = SubResource("StandardMaterial3D_trim")
+
+[node name="Step2" type="CSGBox3D" parent="DungeonGeometry/Zone3_ClimbingSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 1.0)
+use_collision = true
+size = Vector3(4.4, 1.56, 2.2)
+material = SubResource("StandardMaterial3D_sandstone")
+
+[node name="TopClimbPlatform" type="CSGBox3D" parent="DungeonGeometry/Zone3_ClimbingSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -1.6)
+use_collision = true
+collision_layer = 9
+size = Vector3(4.8, 2.9, 3.2)
+material = SubResource("StandardMaterial3D_moss_climb")
+
+[node name="HighClimbWall" type="CSGBox3D" parent="DungeonGeometry/Zone3_ClimbingSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 2.5, -1.6)
+use_collision = true
+collision_layer = 9
+size = Vector3(2.4, 5.0, 3.6)
+material = SubResource("StandardMaterial3D_moss_climb")
+
+[node name="ClimbSign" type="Label3D" parent="DungeonGeometry/Zone3_ClimbingSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 1.2)
+text = "STEPPED LEDGES (0.7m / 1.56m / 2.9m)
+Hold E (TOWER) above the lip, then push W to pour & reform on top!"
+font_size = 36
+modulate = Color(0.98, 0.88, 0.42, 1)
+
+[node name="ScaleReferencePillar" type="CSGBox3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.0, 4.5)
+use_collision = true
+size = Vector3(0.6, 2.0, 0.6)
+material = SubResource("StandardMaterial3D_trim")
+
+[node name="ScaleRefSign" type="Label3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.5, 4.5)
+text = "2m Human Scale Marker
+Watch Mote Outgrow It!"
+font_size = 34
+modulate = Color(0.95, 0.72, 0.45, 1)
+
+[node name="Zone4_JailCell" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+
+[node name="CellWallLeft" type="CSGBox3D" parent="DungeonGeometry/Zone4_JailCell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.5, 2.2)
+use_collision = true
+size = Vector3(0.45, 3.0, 4.4)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="CellWallRight" type="CSGBox3D" parent="DungeonGeometry/Zone4_JailCell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.5, 2.2)
+use_collision = true
+size = Vector3(0.45, 3.0, 4.4)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="JailBarGrate" type="Area3D" parent="DungeonGeometry/Zone4_JailCell"]
+script = ExtResource("4_grate")
+grate_width = 3.15
+grate_height = 2.8
+bar_pitch = 0.35
+
+[node name="JailSign" type="Label3D" parent="DungeonGeometry/Zone4_JailCell"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 3.4, -0.2)
+text = "JAIL CELL BARS
+Hold SHIFT + Push to Strain Through All Bars!"
+font_size = 36
+modulate = Color(0.55, 1, 0.85, 1)
+
+[node name="Zone5_ChasmBridge" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 9.5)
+
+[node name="RampUp" type="CSGBox3D" parent="DungeonGeometry/Zone5_ChasmBridge"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 0.45, -3.4)
+use_collision = true
+size = Vector3(3.4, 0.4, 3.2)
+material = SubResource("StandardMaterial3D_sandstone")
+
+[node name="NearDeck" type="CSGBox3D" parent="DungeonGeometry/Zone5_ChasmBridge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.8)
+use_collision = true
+size = Vector3(3.6, 1.1, 2.4)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="FarDeck" type="CSGBox3D" parent="DungeonGeometry/Zone5_ChasmBridge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 3.7)
+use_collision = true
+size = Vector3(3.6, 1.1, 2.6)
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="ChasmSign" type="Label3D" parent="DungeonGeometry/Zone5_ChasmBridge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 1.4)
+text = "2.1m CHASM GAP
+Hold B (RIGID BRIDGE) to Cross, or LMB/H to SLINGSHOT!"
+font_size = 34
+modulate = Color(0.58, 0.92, 1, 1)
+
+[node name="Zone6_CurvedTube" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 9.5)
+
+[node name="TubeBalcony" type="CSGBox3D" parent="DungeonGeometry/Zone6_CurvedTube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -6.5)
+use_collision = true
+size = Vector3(4.0, 2.5, 3.2)
+material = SubResource("StandardMaterial3D_trim")
+
+[node name="SlimeTubeConduit" type="Path3D" parent="DungeonGeometry/Zone6_CurvedTube"]
+curve = SubResource("Curve3D_pipe")
+script = ExtResource("5_tube")
+tube_radius = 0.22
+
+[node name="TubeSign" type="Label3D" parent="DungeonGeometry/Zone6_CurvedTube"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.3, 0.4)
+text = "SMALL PIPE CONDUIT
+Hold SHIFT at Mouth to Flow Through Tube!"
+font_size = 34
+modulate = Color(0.54, 1, 0.78, 1)
+
+[node name="Zone7_StickyWall" type="Node3D" parent="DungeonGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -14.5)
+
+[node name="SheerWall" type="CSGBox3D" parent="DungeonGeometry/Zone7_StickyWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+use_collision = true
+collision_layer = 9
+size = Vector3(7.0, 5.5, 2.4)
+material = SubResource("StandardMaterial3D_moss_climb")
+
+[node name="StickyWallSign" type="Label3D" parent="DungeonGeometry/Zone7_StickyWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 1.35)
+text = "SHEER 5.5m WALL
+Hold V / ALT to STICK & CRAWL  |  LMB / H to Wall-Slingshot!"
+font_size = 34
+modulate = Color(1, 0.86, 0.42, 1)

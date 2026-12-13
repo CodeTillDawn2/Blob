@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/spider.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/spider_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/spider_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.062060,0.046000,0.049101)
+
+[node name="Spider" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 0.107
+species = "Spider"
+archetype = "crawler"
+temperament = 1
+hover = false
+stride = 0.93
+max_health = 8
+power = 2
+floor_snap_length = 0.01177
+safe_margin = 0.000321
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.023000,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

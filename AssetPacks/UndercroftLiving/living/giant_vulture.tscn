@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/giant_vulture.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/giant_vulture_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/giant_vulture_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(2.633200,2.377232,1.900665)
+
+[node name="GiantVulture" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 4.54
+species = "Giant Vulture"
+archetype = "bird"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 40
+power = 5
+floor_snap_length = 0.49940
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.188616,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

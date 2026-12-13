@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/griffon.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/griffon_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/griffon_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(2.204000,2.237075,1.993507)
+
+[node name="Griffon" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 3.8
+species = "Griffon"
+archetype = "wingbeast"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 51
+power = 8
+floor_snap_length = 0.41800
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.118538,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

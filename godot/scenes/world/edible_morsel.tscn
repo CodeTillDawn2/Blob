@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/edible_morsel.gd" id="1_morsel"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_morsel"]
+radius = 0.28
+height = 0.56
+radial_segments = 18
+rings = 10
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_morsel"]
+radius = 0.28
+
+[node name="EdibleMorsel" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 5
+mass = 1.2
+script = ExtResource("1_morsel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_morsel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_morsel")

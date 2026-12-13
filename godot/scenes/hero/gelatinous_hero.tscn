@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/hero/gelatinous_hero.gd" id="1_hero"]
+[ext_resource type="Resource" path="res://resources/mote_default_stats.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://assets/models/mote_hero.glb" id="3_model"]
+[ext_resource type="Script" path="res://scripts/hero/blob_growth_controller.gd" id="4_growth"]
+[ext_resource type="Script" path="res://scripts/hero/blob_morph_controller.gd" id="5_morph"]
+[ext_resource type="Script" path="res://scripts/hero/blob_digestion_controller.gd" id="6_digest"]
+[ext_resource type="Script" path="res://scripts/hero/blob_tentacle_controller.gd" id="7_tentacle"]
+[ext_resource type="Script" path="res://scripts/hero/hero_camera_rig.gd" id="8_camrig"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stomach"]
+size = Vector3(1.06, 1.06, 1.06)
+
+[node name="GelatinousHero" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 9
+floor_max_angle = 0.872665
+script = ExtResource("1_hero")
+stats = ExtResource("2_stats")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="MoteModel" parent="VisualRoot" instance=ExtResource("3_model")]
+
+[node name="CoreLight" type="OmniLight3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+light_color = Color(0.75, 1, 0.72, 1)
+light_energy = 1.35
+omni_range = 4.5
+omni_attenuation = 1.4
+
+[node name="StomachArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="StomachShape" type="CollisionShape3D" parent="StomachArea"]
+shape = SubResource("BoxShape3D_stomach")
+
+[node name="GrowthController" type="Node" parent="."]
+script = ExtResource("4_growth")
+
+[node name="MorphController" type="Node" parent="."]
+script = ExtResource("5_morph")
+
+[node name="DigestionController" type="Node" parent="."]
+script = ExtResource("6_digest")
+
+[node name="TentacleController" type="Node3D" parent="."]
+script = ExtResource("7_tentacle")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("8_camrig")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+collision_mask = 1
+spring_length = 5.2
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+current = true
+fov = 62.0
+near = 0.08
+far = 300.0

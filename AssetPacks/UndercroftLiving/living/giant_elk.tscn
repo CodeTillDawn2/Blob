@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/giant_elk.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/giant_elk_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/giant_elk_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.867879,3.411120,2.662400)
+
+[node name="GiantElk" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 4.16
+species = "Giant Elk"
+archetype = "beast"
+temperament = 0
+hover = false
+stride = 0.93
+max_health = 52
+power = 8
+floor_snap_length = 0.45760
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.705560,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

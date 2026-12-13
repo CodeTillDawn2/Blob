@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/will-o-wisp.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/will-o-wisp_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/will-o-wisp_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.142772,0.285600,0.165649)
+
+[node name="Will-o'-Wisp" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 0.34
+species = "Will-o'-Wisp"
+archetype = "relic"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 37
+power = 8
+floor_snap_length = 0.03740
+safe_margin = 0.001020
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.142800,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

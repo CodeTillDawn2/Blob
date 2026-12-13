@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/swarm_of_insects.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/swarm_of_insects_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/swarm_of_insects_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.505916,0.282073,0.569600)
+
+[node name="SwarmofInsects" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 0.89
+species = "Swarm of Insects"
+archetype = "swarm"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 18
+power = 3
+floor_snap_length = 0.09790
+safe_margin = 0.002670
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.141037,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

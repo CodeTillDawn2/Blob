@@ -1,0 +1,223 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/sewer_hud.gd" id="1_sewer_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obj"]
+bg_color = Color(0.03, 0.08, 0.09, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.88, 0.62, 0.78)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+bg_color = Color(0.08, 0.14, 0.12, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.78, 0.24, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory"]
+bg_color = Color(0.03, 0.09, 0.10, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.82, 0.24, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.26, 0.92, 0.62, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="SewerHUD" type="CanvasLayer"]
+layer = 12
+script = ExtResource("1_sewer_hud")
+
+[node name="ObjectivePanel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 266.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_obj")
+
+[node name="Margin" type="MarginContainer" parent="ObjectivePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="ObjectivePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="StageTitle" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.28, 1)
+theme_override_font_sizes/font_size = 16
+text = "STAGE 1 — THE DRIP BASIN"
+
+[node name="ObjectiveDesc" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.99, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+text = "Start tiny and catch 3 hovering House Flies to grow big enough for Sewer Roaches."
+
+[node name="AbilityTip" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+text = "POWER TIP: Stick to walls [V], draw Rubber-Band Slingshot [Hold LMB], or wrap flies with Tentacle [F]!"
+
+[node name="ChecklistLabel" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.93, 0.90, 1)
+theme_override_font_sizes/font_size = 12
+text = "[ ] House Flies: 0/3   [ ] Roaches: 0/3\n[ ] Giant Beetles: 0/3   [ ] Sewer Rats: 0/3"
+
+[node name="UnlockLabel" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "Growth to Roach Tier: 0.06 / 0.24 kg"
+
+[node name="UnlockBar" type="ProgressBar" parent="ObjectivePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+max_value = 100.0
+value = 25.0
+show_percentage = false
+
+[node name="ShortcutHint" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60, 0.72, 0.70, 1)
+theme_override_font_sizes/font_size = 11
+text = "[Backspace] Reset Sewer Run  |  [F2] Open Powers Sandbox Gym"
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -276.0
+offset_top = -94.0
+offset_right = 276.0
+offset_bottom = -24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="Margin" type="MarginContainer" parent="ToastPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="ToastLabel" type="Label" parent="ToastPanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Tip"
+
+[node name="VictoryOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dimmer" type="ColorRect" parent="VictoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.04, 0.05, 0.74)
+
+[node name="CenterBox" type="CenterContainer" parent="VictoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="VictoryOverlay/CenterBox"]
+custom_minimum_size = Vector2(640, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_victory")
+
+[node name="Margin" type="MarginContainer" parent="VictoryOverlay/CenterBox/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="VictoryOverlay/CenterBox/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.85, 0.28, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = "EMERGED INTO THE SUNLIGHT!"
+
+[node name="Subtitle" type="Label" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.98, 0.76, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "MOTE: SEWER ESCAPE — PROOF OF CONCEPT COMPLETE"
+
+[node name="StatsLabel" type="Label" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.90, 0.96, 0.94, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Escape Summary"
+
+[node name="Buttons" type="HBoxContainer" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="ReplayButton" type="Button" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+text = "Replay Sewer Demo"
+
+[node name="FreeRoamButton" type="Button" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+text = "Continue Free Roam"
+
+[node name="TestGymButton" type="Button" parent="VictoryOverlay/CenterBox/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+text = "Open Sandbox Gym"

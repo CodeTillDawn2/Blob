@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackwater Sewers &amp; The Drowned Vault · 150 prefabs</title>
+<style>
+:root{color-scheme:dark;--jade:#8fe8c3;--gold:#edc285;--edge:#324848;--text:#f7efdb;--bg:#0d1b20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,sans-serif}
+main{max-width:1536px;margin:auto;padding:38px 4vw}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(38px,5vw,74px)/1.05 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:clamp(30px,3.5vw,54px)}
+small,.label{font:600 11px/1.5 system-ui;letter-spacing:.17em;color:var(--gold);text-transform:uppercase}
+header,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-bottom:26px;border-bottom:1px solid var(--edge)}
+header p{margin-bottom:6px}
+header .stat{color:var(--jade);text-align:right;font:normal 20px Georgia}
+.controls{margin:22px 0 16px;justify-content:flex-start;gap:10px}
+input,select,button{border-radius:7px;color:inherit;background:#15282d;border:1px solid var(--edge);font:inherit;padding:10px 14px}
+select,button{cursor:pointer}
+input{width:270px;max-width:100%}
+button:hover{border-color:var(--jade);color:var(--jade)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#total{margin-left:auto;color:#adc2bd;font-size:14px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px}
+.card{padding:0 14px 17px;text-align:left;overflow:hidden;position:relative;transition:background .18s}
+.card:hover{background:#20393d}
+.card canvas{display:block;width:100%;margin:0 auto 6px;transition:transform .24s}
+.card:hover canvas{transform:scale(1.05)}
+.card strong{font:normal 19px/1.3 Georgia;display:block}
+.card small{font-size:10px;letter-spacing:.12em;color:var(--jade)}
+.card .no{position:absolute;top:12px;left:14px;font:12px monospace;color:#9bb5b5}
+.stage,.card{background:radial-gradient(ellipse at 51% 42%,#294548,#15272d 76%)}
+footer{color:#99b6b0;border-top:1px solid var(--edge);padding-top:18px;margin:32px 0;font-size:13px}
+dialog{width:min(1020px,96vw);max-height:94vh;padding:0;background:#13262a;border:1px solid #4d6765;border-radius:14px;color:inherit}
+dialog::backdrop{background:#061113da}
+body:has(dialog[open]){overflow:hidden}
+.wrap{display:grid;grid-template-columns:1.15fr 1fr}
+.stage{display:grid;place-items:center;position:relative}
+.stage canvas{width:100%;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.actions{display:flex;gap:6px;justify-content:center;align-items:center;padding:8px 0 20px}
+.actions button{min-width:42px;font-size:16px}
+article{padding:54px 30px 26px;min-width:0}
+article h2{margin:12px 0}
+#note{color:#baced0;min-height:3em}
+dl{display:grid;grid-template-columns:auto auto;gap:12px;margin:22px 0;padding:20px 0;border-block:1px solid var(--edge)}
+dt{color:#a3beb9}dd{margin:0;text-align:right}
+code{display:block;overflow-wrap:anywhere;margin:6px 0 16px;color:var(--jade);user-select:all}
+#close{position:absolute;right:10px;top:10px;z-index:1}
+#empty{padding:40px 0}
+.jade{background:#93eabe;color:#102420;font-weight:650}
+button.jade:hover{color:white}
+#scale input{display:block;width:100%;accent-color:var(--jade);padding:0;margin:18px 0}
+#scale label{color:var(--jade)}
+#scale .wrap{grid-template-columns:1.3fr 1fr}
+#scale button[data-cm]{padding:4px 9px;font-size:14px}
+#scale canvas{cursor:default}
+#scale .stage{overflow:hidden}
+.modes{display:flex;gap:8px;margin:16px 0}
+.modes button{flex:1;padding:8px 4px}
+.modes [aria-pressed=true]{color:var(--jade);border-color:var(--jade)}
+@media(max-width:760px){#scale .wrap{display:block}}
+@media(max-width:760px){.wrap{display:block}article{padding:22px}.stage canvas{max-width:350px}
+#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px 8px 14px}.card strong{font-size:16px}
+.card .no{top:6px;left:7px}.card small{font-size:9px}header .stat{font-size:16px}input{flex:1}#total{width:100%}}
+</style>
+<main>
+<header>
+<div><p class="label">Mote &nbsp; / &nbsp; Level 01 &nbsp; · &nbsp; Blackwater Sewers</p>
+<h1>The Drowned Vault</h1></div>
+<div class="stat">150 models &nbsp; / &nbsp; 3 LODs each<br><small>Unity &nbsp; + &nbsp; Godot</small></div>
+</header>
+<div class="controls">
+<button id="start" class="jade">See Mote at 1 cm</button>
+<select id="edition" aria-label="Pack"><option value="dark">Blackwater Sewers</option><option value="old">Original Vault</option><option value="all">Both packs</option></select>
+<input type="search" placeholder="Search by name or number" aria-label="Search models" id="q">
+<select id="collection" aria-label="Filter by collection"><option value="">All collections</option></select>
+<select id="role" aria-label="Filter by role"><option value="">All roles</option></select>
+<button id="reset">Show all</button><span id="total" aria-live="polite"></span>
+</div>
+<div id="shelf"></div><p id="empty" hidden>No matches. Try another name or clear the filters.</p>
+<footer><span>Select a model to rotate it and see its files.</span><span>Orthographic previews · Each view scales to fit · Dimensions in metres</span></footer>
+</main>
+<dialog id="detail" aria-labelledby="title">
+<button id="close" aria-label="Close">✕</button>
+<div class="wrap">
+<div class="stage">
+<canvas width="760" height="760" id="large" aria-label="Model preview. Drag to rotate."></canvas>
+<div><center><small>Drag to rotate</small></center>
+<div class="actions"><button id="prev" aria-label="Previous model">←</button><button id="minus" aria-label="Zoom out">−</button><button id="home">Reset view</button><button id="plus" aria-label="Zoom in">+</button><button id="next" aria-label="Next model">→</button></div></div>
+</div>
+<article>
+<small id="ref"></small><h2 id="title"></h2><p id="note"></p>
+<div class="modes"><button data-tier="0">LOD 0</button><button data-tier="1">LOD 1</button><button data-tier="2">LOD 2</button></div>
+<dl id="stats"></dl>
+<small>Unity prefab</small><code id="u"></code>
+<small>Godot scene</small><code id="g"></code>
+</article>
+</div>
+</dialog>
+<dialog id="scale" aria-labelledby="scaleTitle">
+<button style="position:absolute;right:12px;top:10px;z-index:2" id="exitScale" aria-label="Close">✕</button>
+<div class="wrap"><div class="stage"><canvas width="900" height="900" id="floor" aria-label="Sewer at Mote's scale"></canvas></div>
+<article><small>Drip Basin &nbsp; / &nbsp; Scale study</small><h2 id="scaleTitle">1 cm across</h2>
+<input id="side" type="range" aria-label="Mote size" min="0" max="900" step="1" value="0">
+<div class="controls"><button data-cm="1">1 cm</button><button data-cm="4">4 cm</button><button data-cm="16">16 cm</button><button data-cm="64">64 cm</button><button data-cm="128">1.28 m</button><button data-cm="512">5.12 m</button></div>
+<p>Each object stays at its authored size. The camera pulls back as the jade cube grows.</p>
+<dl id="trace"></dl><small>Newly edible at this scale</small>
+<p id="menu" style="margin:8px 0 18px"></p><button class="jade" id="foodList">See edible models</button>
+<p style="font-size:12px;color:#a7bebb;margin-top:18px">Illustrative layout and nominal Godot size gates. The preview stays centered on Mote and omits collision and simulation.</p>
+</article></div></dialog>
+<script>
+__VIEWER__
+const records=__ITEMS__;
+const models=__MODELS__;
+const variants=__VARIANTS__;
+const texture="__ATLAS__";
+const grime="__GRIME__";
+const hero=unpack("__HERO__");
+let atlasPixels,grimePixels;
+const ready=Promise.all([unpack(texture),unpack(grime)]).then(([a,b])=>{atlasPixels=new Uint8Array(a);grimePixels=new Uint8Array(b)});
+const $=id=>document.getElementById(id);
+const labels={solid:'Scenery',food:'Digestible',relic:'Loose treasure',detail:'Decoration',cover:'Stealth cover',sensor:'Weight sensor'};
+let filtered=[], current=-1,yaw,pitch,zoom,drag,queued=false,tier=0,gate=null;
+function unpack(encoded){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+}
+const cache=[];
+function geometry(i,level=0){
+  const index=i*3+level;
+  if(!cache[index]){
+    cache[index]=ready.then(()=>unpack(level?variants[i][level-1]:models[i])).then(buf=>{buf.grime=i>=100;return buf});
+  }
+  return cache[index];
+}
+function paint(canvas,size,data,y,p,z=1){
+  if(canvas.width!==size) canvas.width=canvas.height=size;
+  canvas.getContext('2d').putImageData(new ImageData(drawModel(data,size,y,p,z),size,size),0,0);
+}
+const visible=new IntersectionObserver(entries=>{
+  for(const e of entries) if(e.isIntersecting){
+    const el=e.target,i=+el.dataset.i;
+    visible.unobserve(el);
+    geometry(i).then(data=>paint(el,384,data,...defaultView(i)));
+  }
+},{rootMargin:'320px'});
+const cards=records.map((m,i)=>{
+  const btn=document.createElement('button');
+  btn.className='card';
+  btn.innerHTML='<span class="no">'+m.id+'</span><canvas width="384" height="384" data-i="'+i+'"></canvas><small>'+m.collection+'</small><strong>'+m.name+'</strong>';
+  btn.onclick=()=>select(i);
+  visible.observe(btn.querySelector('canvas'));
+  return btn;
+});
+$('shelf').append(...cards.slice(110,130),...cards.slice(100,110),...cards.slice(130),...cards.slice(0,100));
+for(const name of new Set(records.map(m=>m.collection))) $('collection').add(new Option(name,name));
+for(const [key,value] of Object.entries(labels)) $('role').add(new Option(value,key));
+function filter(){
+  const query=$('q').value.toLowerCase().trim(), cat=$('collection').value, role=$('role').value;
+  filtered=[];
+  const edition=$('edition').value;
+  for(const btn of $('shelf').children){
+    const i=+btn.querySelector('canvas').dataset.i, m=records[i];
+    const show=(edition==='all'||(edition==='dark')===(i>=100))&&(!gate||m.role==='food'&&m.gate_cm<=gate)&&(!cat||m.collection===cat)&&(!role||m.role===role)&&[m.name,m.id,m.collection,m.sewer,labels[m.role]].join(' ').toLowerCase().includes(query);
+    cards[i].hidden=!show;
+    if(show) filtered.push(i);
+  }
+  $('total').textContent=filtered.length+' of '+records.length+(gate?' at '+sizeText(gate):'');
+  $('empty').hidden=filtered.length>0;
+}
+for(const key of ['q','collection','role','edition']) $(key).oninput=()=>{
+  if(key==='role'||key==='edition')gate=null;
+  if(key==='edition')$('collection').value='';
+  if(key==='collection'&&$('collection').value)$('edition').value='all';
+  filter()
+};
+$('reset').onclick=()=>{gate=null;$('edition').value='all';for(const k of ['q','role','collection']) $(k).value='';filter()};
+filter();
+function render(){
+  if(queued) return;
+  queued=true;
+  requestAnimationFrame(async()=>{
+    queued=false;
+    const i=current, level=tier,data=await geometry(i,level);
+    if(current===i&&level===tier) paint($('large'),drag?392:900,data,yaw,pitch,zoom);
+  });
+}
+function reset(){ [yaw,pitch]=defaultView(current); zoom=1; drag=null; render() }
+function select(i,level=0,keep=false){
+  current=i;
+  tier=level;
+  for(const b of document.querySelectorAll('[data-tier]')) b.setAttribute('aria-pressed',String(+b.dataset.tier===tier));
+  const m=records[i];
+  $('title').textContent=m.name;
+  $('ref').textContent=m.id+'   /   '+m.collection;
+  $('note').textContent=m.note||({food:'Rigid body with nutrition. The stomach digests it on contact once engulfed.',relic:'Movable treasure. Mote can carry it in the Godot project.',solid:'Place in the level as static scenery.',detail:'Decorative mesh with no collision.'}[m.role]||'');
+  const tiny=Math.max(m.width,m.height,m.depth)<.1;
+  const rows=[['Role',labels[m.role]],['W × H × D',[m.width,m.height,m.depth].map(v=>tiny?+(v*1000).toFixed(2):+v.toFixed(3)).join(' × ')+(tiny?' mm':' m')],['Triangles',[m.triangles,m.lod1,m.lod2][level].toLocaleString()],['Box shapes',m.boxes]];
+  if(m.gate_cm) rows.push(['Edible from',sizeText(m.gate_cm)]);
+  if(m.sewer) rows.push(['Zone',m.sewer]);
+  $('stats').innerHTML=rows.map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join('');
+  $('u').textContent=m.unity; $('g').textContent=m.godot;
+  if(!$('detail').open) $('detail').showModal();
+  $('detail').scrollTop=0;
+  if(keep)render();else reset();
+}
+for(const b of document.querySelectorAll('[data-tier]')) b.onclick=()=>select(current,+b.dataset.tier,true);
+function sizeText(cm){return cm<100?+cm.toFixed(2)+' cm':+(cm/100).toFixed(2)+' m'}
+let serial=0;
+async function grow(){
+  const cm=2**(+$('side').value/100), seq=++serial;
+  $('scaleTitle').textContent=sizeText(cm)+' across';
+  const food=records.filter(r=>r.role==='food'&&r.gate_cm<=cm);
+  $('menu').textContent=food.filter(r=>cm<2*r.gate_cm||cm<2).map(r=>r.name).join(' · ');
+  $('foodList').textContent='See all '+food.length+' edible models';
+  const scene=await sewerScene(cm/100,records,geometry,hero);
+  if(seq!==serial)return;
+  $('trace').innerHTML=scene.trace.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
+  paint($('floor'),720,scene,.31,.7);
+}
+$('start').onclick=()=>{$('scale').showModal();$('side').value='0';grow()};
+$('exitScale').onclick=()=>$('scale').close();
+$('side').oninput=grow;
+for(const b of document.querySelectorAll('[data-cm]')) b.onclick=()=>{$('side').value=Math.log2(+b.dataset.cm)*100;grow()};
+$('foodList').onclick=()=>{$('scale').close();$('reset').click();gate=2**(+$('side').value/100);$('role').value='food';filter()};
+const stage=$('large');
+stage.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{
+  if(!drag) return;
+  yaw=drag[2]-(e.clientX-drag[0])*.012;
+  pitch=Math.max(-1.56,Math.min(1.56,drag[3]+(e.clientY-drag[1])*.012));
+  render();
+};
+stage.onlostpointercapture=()=>{drag=null;render()};
+$('home').onclick=reset;
+$('plus').onclick=()=>{zoom=Math.min(3,zoom*1.18);render()};
+$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.18);render()};
+$('close').onclick=()=>$('detail').close();
+function move(d){select(filtered[(filtered.indexOf(current)+d+filtered.length)%filtered.length])}
+$('prev').onclick=()=>move(-1); $('next').onclick=()=>move(1);
+$('detail').onkeydown=e=>{
+  if(e.key==='ArrowLeft') move(-1);
+  if(e.key==='ArrowRight') move(1);
+};
+</script>
+</html>

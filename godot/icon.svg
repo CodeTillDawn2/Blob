@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b1e"/>
+      <stop offset="100%" stop-color="#132a26"/>
+    </linearGradient>
+    <linearGradient id="jelly" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#5cf2b0" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#1cb86e" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#0c6b45" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4a8"/>
+      <stop offset="55%" stop-color="#f2b824"/>
+      <stop offset="100%" stop-color="#e07a10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <!-- Outer rounded gelatinous cube -->
+  <rect x="20" y="22" width="88" height="84" rx="18" fill="url(#jelly)" stroke="#8affcf" stroke-width="3"/>
+  <!-- Glossy top highlight -->
+  <path d="M34 32 Q64 26 94 32" fill="none" stroke="#d9ffef" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <!-- Glowing sentient nucleus -->
+  <circle cx="64" cy="64" r="22" fill="url(#core)"/>
+  <circle cx="64" cy="64" r="11" fill="#ffe46b"/>
+  <!-- Sensory pearls -->
+  <circle cx="53" cy="57" r="5" fill="#d8fff6"/>
+  <circle cx="74" cy="58" r="4.2" fill="#d8fff6"/>
+  <!-- Suspended bubbles -->
+  <circle cx="36" cy="48" r="4" fill="#b8ffe2" opacity="0.55"/>
+  <circle cx="91" cy="79" r="5" fill="#b8ffe2" opacity="0.45"/>
+  <circle cx="42" cy="86" r="3" fill="#b8ffe2" opacity="0.5"/>
+  <circle cx="88" cy="46" r="2.8" fill="#b8ffe2" opacity="0.6"/>
+</svg>

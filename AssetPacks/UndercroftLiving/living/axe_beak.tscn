@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/axe_beak.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/axe_beak_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/axe_beak_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.374986,1.699749,1.408000)
+
+[node name="AxeBeak" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 2.2
+species = "Axe Beak"
+archetype = "bird"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 20
+power = 2
+floor_snap_length = 0.24200
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.849875,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BlobStatsResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/blob_stats_resource.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+starting_mass = 0.008
+density = 1.0
+passive_growth_enabled = false
+passive_growth_linear_per_sec = 0.005
+passive_growth_percent_per_sec = 0.004
+growth_lerp_speed = 5.2
+max_mass_cap = 0.0
+morph_response_speed = 11.0
+min_axis_ratio = 0.24
+max_axis_ratio = 3.2
+slip_width_ratio = 0.30
+slip_height_share = 0.35
+flatten_height_ratio = 0.25
+tower_height_ratio = 2.60
+rigid_length_ratio = 3.05
+wall_stick_depth_ratio = 0.46
+fine_morph_rate = 1.35
+rigid_move_speed_mult = 0.72
+bar_strain_speed = 1.25
+tube_flow_speed = 4.4
+wall_stick_crawl_speed = 3.6
+wall_jump_push_speed = 5.8
+wall_jump_up_speed = 6.4
+slingshot_charge_rate = 1.15
+slingshot_max_stretch_ratio = 2.80
+slingshot_min_speed = 7.2
+slingshot_max_speed = 21.0
+slingshot_upward_arc = 0.38
+base_move_speed = 4.8
+ground_acceleration = 22.0
+air_acceleration = 8.5
+base_jump_velocity = 5.2
+min_lip_clearance = 0.16
+ledge_pour_speed = 1.95
+ledge_commit_threshold = 0.55
+ledge_reform_speed = 3.6
+gravity_multiplier = 1.38
+turn_speed = 12.0
+digest_dps = 20.0
+engulf_pull_strength = 15.0
+nutrition_to_mass_ratio = 1.0
+non_organic_carry_seconds = 6.5
+max_belly_remnants = 4
+squeeze_expels_non_organics = true
+tentacle_reach_factor = 2.8
+tentacle_cooldown = 0.38
+tentacle_whap_impulse = 7.2
+tentacle_damage = 16.0
+jiggle_stiffness = 42.0
+jiggle_damping = 6.5
+jiggle_max_offset = 0.32

@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/blood_hawk.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/blood_hawk_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/blood_hawk_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.597400,0.539328,0.431208)
+
+[node name="BloodHawk" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 1.03
+species = "Blood Hawk"
+archetype = "bird"
+temperament = 0
+hover = true
+stride = 1.15
+max_health = 13
+power = 2
+floor_snap_length = 0.11330
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.269664,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/giant_wolf_spider.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/giant_wolf_spider_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/giant_wolf_spider_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(0.649600,0.481497,0.513951)
+
+[node name="GiantWolfSpider" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 1.12
+species = "Giant Wolf Spider"
+archetype = "crawler"
+temperament = 0
+hover = false
+stride = 0.93
+max_health = 15
+power = 2
+floor_snap_length = 0.12320
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.240749,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

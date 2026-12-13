@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undercroft · Creature study</title>
+<style>
+body{background:#101923;color:#e8f1eb;margin:4vw;font:16px system-ui}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+h1{font:44px Georgia;margin:0}p{color:#a4b8c0}button{padding:10px 18px;background:#223645;color:#bbe5df;border:0;font-weight:bold;cursor:pointer}
+input,select{padding:10px;color:white;background:#203441;font:inherit;border:1px solid #4a687b;border-radius:5px}#count{margin:auto 10px}article[hidden]{display:none}button.active{color:#142729;background:#9de0c9}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:14px}
+article{background:radial-gradient(ellipse at top,#2e4251,#162430);border:1px solid #2a424e;border-radius:12px;padding:16px}
+canvas{width:100%;cursor:grab;touch-action:none}h2{font:23px Georgia;margin:4px 0}small{color:#8fd3be}
+</style>
+<header><div><h1>Undercroft</h1><p>Undercroft bestiary &nbsp; / &nbsp; Drag to rotate · Double-click to reset</p></div><nav></nav></header>
+<section style="display:flex;gap:10px;flex-wrap:wrap;padding:20px 0"><input type="search" placeholder="Search creatures" aria-label="Search creatures"><select id="family" aria-label="Family"><option value="">All families</option></select><select id="cr" aria-label="Challenge rating"><option value="">All challenge ratings</option></select><span id="count"></span></section><main></main>
+<p>Original models adapted from the <a style="color:#9de0c9" href="Credits.txt">SRD 5.2.1 · Attribution</a>. Each model is framed individually.</p>
+<script>
+__VIEW__
+const records=__RECORDS__;
+const image=new Image();
+let atlasPixels;
+image.onload=async()=>{
+ const c=document.createElement('canvas');c.width=c.height=1024;
+ const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+ atlasPixels=ctx.getImageData(0,0,1024,1024).data.filter((_,i)=>i%4===0);
+ const updates=[], cards=[], family=document.querySelector('#family'),cr=document.querySelector('#cr'),search=document.querySelector('input');
+ for(const key of [...new Set(records.map(row=>row[4]))].sort())family.add(new Option(key,key));
+ for(const key of ['0','1/8','1/4','1/2','1','2','3','8'])cr.add(new Option('CR '+key,key));
+ function filter(){
+ let count=0;
+ for(const [node,name,rating,group] of cards){
+ node.hidden=Boolean((family.value&&family.value!==group)||(cr.value&&cr.value!==rating)||!name.toLowerCase().includes(search.value.trim().toLowerCase()));
+ if(!node.hidden)count++;
+ }
+ document.querySelector('#count').textContent=count+' of '+records.length;
+ }
+ search.oninput=family.onchange=cr.onchange=filter;
+ const observer=new IntersectionObserver(rows=>{for(const row of rows)if(row.isIntersecting)row.target.loadMesh()},{rootMargin:'260px'});
+ let level=0;
+ for(const [name,span,page,rating,group,...data] of records){
+  const card=document.createElement('article');document.querySelector('main').append(card);
+  card.innerHTML='<canvas width="480" height="480"></canvas><h2>'+name+'</h2><small></small>';
+  const view=card.firstChild;
+  cards.push([card,name,rating,group]);card.loadMesh=async()=>{observer.unobserve(card);const models=await Promise.all(data.map(encoded=>new Response(new Blob([Uint8Array.from(atob(encoded),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()));
+  let yaw=.51,pitch=.39;
+  function paint(){
+   const buf=models[level];
+   view.getContext('2d').putImageData(new ImageData(drawModel(buf,480,yaw,pitch),480,480),0,0);
+   card.lastChild.textContent='CR '+rating+' · p. '+page+' · '+span+' m span   ·   '+(buf.byteLength/34).toLocaleString()+' triangles';
+  }
+  view.onpointerdown=e=>view.setPointerCapture(e.pointerId);
+  view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId)){yaw-=e.movementX*.014;pitch=Math.max(-1.56,Math.min(1.56,pitch+e.movementY*.014));paint()}};
+  view.ondblclick=()=>{yaw=.51;pitch=.39;paint()};
+  updates.push(()=>{if(!card.hidden)paint()});paint(); card.loadMesh=paint;observer.observe(card)};observer.observe(card);
+ }
+ filter();for(let l=0;l<3;l++){
+  const b=document.createElement('button');b.textContent='LOD '+l;
+  document.querySelector('nav').append(b);
+  if(!l)b.className='active';
+  b.onclick=()=>{document.querySelector('.active').className='';b.className='active';level=l;updates.forEach(draw=>draw())};
+ }
+};
+image.src='data:image/png;base64,__TEXTURE__';
+</script>

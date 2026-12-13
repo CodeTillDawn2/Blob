@@ -1,0 +1,558 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sewer_escape_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/hero/gelatinous_hero.tscn" id="2_hero"]
+[ext_resource type="Resource" path="res://resources/sewer_poc_stats.tres" id="3_stats"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hero_hud.tscn" id="4_hero_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sewer_hud.tscn" id="5_sewer_hud"]
+[ext_resource type="Script" path="res://scripts/world/jail_bar_grate.gd" id="6_grate"]
+[ext_resource type="Script" path="res://scripts/world/slime_tube_conduit.gd" id="7_tube"]
+[ext_resource type="Script" path="res://scripts/world/pressure_plate.gd" id="8_plate"]
+[ext_resource type="Script" path="res://scripts/world/sewer_valve_lever.gd" id="9_valve"]
+[ext_resource type="Script" path="res://scripts/world/steam_hazard_jet.gd" id="10_steam"]
+[ext_resource type="Script" path="res://scripts/world/breakable_drain_plank.gd" id="11_plank"]
+[ext_resource type="Script" path="res://scripts/world/stealth_puddle.gd" id="12_puddle"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sewer"]
+sky_top_color = Color(0.16, 0.34, 0.56, 1)
+sky_horizon_color = Color(0.68, 0.78, 0.84, 1)
+ground_bottom_color = Color(0.05, 0.07, 0.08, 1)
+ground_horizon_color = Color(0.18, 0.24, 0.24, 1)
+
+[sub_resource type="Sky" id="Sky_sewer"]
+sky_material = SubResource("ProceduralSkyMaterial_sewer")
+
+[sub_resource type="Environment" id="Environment_sewer"]
+background_mode = 2
+sky = SubResource("Sky_sewer")
+ambient_light_source = 2
+ambient_light_color = Color(0.26, 0.36, 0.34, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.58
+glow_bloom = 0.14
+fog_enabled = true
+fog_light_color = Color(0.07, 0.13, 0.12, 1)
+fog_density = 0.013
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_masonry"]
+noise_type = 2
+frequency = 0.065
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_masonry_normal"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 6.5
+noise = SubResource("FastNoiseLite_masonry")
+
+[sub_resource type="StandardMaterial3D" id="Mat_SewerFloor"]
+albedo_color = Color(0.18, 0.22, 0.20, 1)
+roughness = 0.58
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_masonry_normal")
+uv1_triplanar = true
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="Mat_WetBrick"]
+albedo_color = Color(0.27, 0.22, 0.19, 1)
+roughness = 0.64
+normal_enabled = true
+normal_scale = 0.85
+normal_texture = SubResource("NoiseTexture2D_masonry_normal")
+uv1_triplanar = true
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="Mat_MossStone"]
+albedo_color = Color(0.19, 0.28, 0.21, 1)
+roughness = 0.62
+normal_enabled = true
+normal_scale = 0.75
+normal_texture = SubResource("NoiseTexture2D_masonry_normal")
+uv1_triplanar = true
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="Mat_RustIron"]
+albedo_color = Color(0.26, 0.20, 0.17, 1)
+metallic = 0.84
+roughness = 0.40
+
+[sub_resource type="StandardMaterial3D" id="Mat_SewerWater"]
+albedo_color = Color(0.08, 0.28, 0.22, 0.84)
+transparency = 1
+roughness = 0.10
+metallic = 0.18
+emission_enabled = true
+emission = Color(0.06, 0.26, 0.18, 1)
+emission_energy_multiplier = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Mat_StreetAsphalt"]
+albedo_color = Color(0.32, 0.33, 0.35, 1)
+roughness = 0.82
+
+[sub_resource type="Curve3D" id="Curve3D_VaultPipe"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.8, 0.7, -0.3, 2.7, 0.26, -2.0, -0.7, 0.2, 0.4, 0.7, -0.2, -0.5, 4.1, 1.45, -3.5, -0.5, 0.6, 0.3, 0, 0, 0, 5.2, 0.26, -4.8),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ChasmHazard"]
+size = Vector3(8.0, 1.4, 1.75)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_Lid"]
+height = 0.16
+radius = 1.15
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_Lid"]
+top_radius = 1.15
+bottom_radius = 1.15
+height = 0.16
+radial_segments = 24
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_EmergenceTrig"]
+size = Vector3(5.6, 2.2, 5.6)
+
+[node name="SewerEscape" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sewer")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, -32)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="GelatinousHero" parent="." instance=ExtResource("2_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 5.2)
+stats = ExtResource("3_stats")
+
+[node name="HeroHUD" parent="." instance=ExtResource("4_hero_hud")]
+
+[node name="SewerHUD" parent="." instance=ExtResource("5_sewer_hud")]
+
+[node name="PreyContainer" type="Node3D" parent="."]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="BasinLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 3.6)
+light_color = Color(0.58, 0.96, 0.82, 1)
+light_energy = 2.6
+omni_range = 10.5
+
+[node name="MazeLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.2)
+light_color = Color(0.82, 0.92, 0.74, 1)
+light_energy = 2.5
+omni_range = 12.0
+
+[node name="CrackAlcoveLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2.1, -5.5)
+light_color = Color(0.45, 0.95, 0.78, 1)
+light_energy = 1.8
+omni_range = 6.5
+
+[node name="PipeVaultLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2.2, -6.0)
+light_color = Color(0.42, 0.92, 0.88, 1)
+light_energy = 2.0
+omni_range = 6.5
+
+[node name="ChasmLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -13.5)
+light_color = Color(0.55, 0.95, 1.0, 1)
+light_energy = 2.8
+omni_range = 11.5
+
+[node name="CisternLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -18.2)
+light_color = Color(0.95, 0.86, 0.62, 1)
+light_energy = 2.4
+omni_range = 10.0
+
+[node name="RatWarrenLamp" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -25.6)
+light_color = Color(1.0, 0.68, 0.42, 1)
+light_energy = 2.6
+omni_range = 10.5
+
+[node name="EmergenceSunbeam" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 9.2, -32.2)
+light_color = Color(1.0, 0.92, 0.68, 1)
+light_energy = 15.0
+spot_range = 14.5
+spot_angle = 26.0
+
+[node name="DripBasinZone" type="Node3D" parent="."]
+
+[node name="BasinFloor" type="CSGBox3D" parent="DripBasinZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 3.5)
+use_collision = true
+size = Vector3(8.6, 0.5, 7.6)
+material = SubResource("Mat_SewerFloor")
+
+[node name="BasinStealthPuddle" type="Area3D" parent="DripBasinZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 3.3)
+script = ExtResource("12_puddle")
+puddle_size = Vector2(3.8, 3.0)
+
+[node name="BasinBackWall" type="CSGBox3D" parent="DripBasinZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 7.2)
+use_collision = true
+size = Vector3(8.8, 4.0, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="BasinLeftWall" type="CSGBox3D" parent="DripBasinZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.0, 3.5)
+use_collision = true
+size = Vector3(0.5, 4.0, 7.8)
+material = SubResource("Mat_WetBrick")
+
+[node name="BasinRightWall" type="CSGBox3D" parent="DripBasinZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 2.0, 3.5)
+use_collision = true
+size = Vector3(0.5, 4.0, 7.8)
+material = SubResource("Mat_WetBrick")
+
+[node name="BasinSign" type="Label3D" parent="DripBasinZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.32)
+text = "ZONE 1: DRIP BASIN (Start Micro: 0.008 kg!)
+Hide in Puddles [C] • Catch Flies (Wall Stick [V] + Slingshot [LMB] / Tentacle [F])
+Grow >= 0.055 kg, then FLATTEN [C] under the Sluice Gate!"
+font_size = 22
+modulate = Color(0.65, 1, 0.85, 1)
+
+[node name="RoachMazeZone" type="Node3D" parent="."]
+
+[node name="MazeFloor" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.25, -5.1)
+use_collision = true
+size = Vector3(15.2, 0.5, 10.6)
+material = SubResource("Mat_SewerFloor")
+
+[node name="MazeStealthPuddle" type="Area3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.0, -2.5)
+script = ExtResource("12_puddle")
+puddle_size = Vector2(2.4, 2.0)
+
+[node name="SluiceGateLeftWall" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.0, 0.0)
+use_collision = true
+size = Vector3(2.5, 4.0, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="SluiceGateRightWall" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 2.0, 0.0)
+use_collision = true
+size = Vector3(2.5, 4.0, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="SluiceGateBlade" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.12, 0.0)
+use_collision = true
+size = Vector3(3.2, 3.76, 0.36)
+material = SubResource("Mat_RustIron")
+
+[node name="CrackAlcoveOuterLeft" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 2.0, -5.2)
+use_collision = true
+size = Vector3(0.5, 4.0, 10.4)
+material = SubResource("Mat_WetBrick")
+
+[node name="CrackAlcoveBack" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.0, -10.2)
+use_collision = true
+size = Vector3(3.6, 4.0, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="CrackPillarNorth" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 2.0, -1.8)
+use_collision = true
+size = Vector3(0.55, 4.0, 3.8)
+material = SubResource("Mat_MossStone")
+
+[node name="CrackPillarSouth" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 2.0, -7.2)
+use_collision = true
+size = Vector3(0.55, 4.0, 6.48)
+material = SubResource("Mat_MossStone")
+
+[node name="CrackSign" type="Label3D" parent="RoachMazeZone"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.48, 2.2, -3.85)
+text = "NARROW BRICK CRACK
+SLIP [Shift] SIDEWAYS!"
+font_size = 24
+modulate = Color(0.55, 1, 0.82, 1)
+
+[node name="PipeVaultDivider" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2.0, -5.2)
+use_collision = true
+size = Vector3(0.55, 4.0, 10.2)
+material = SubResource("Mat_WetBrick")
+
+[node name="PipeVaultOuterRight" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 2.0, -5.2)
+use_collision = true
+size = Vector3(0.5, 4.0, 10.4)
+material = SubResource("Mat_WetBrick")
+
+[node name="PipeVaultFrontWall" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 2.0, -0.2)
+use_collision = true
+size = Vector3(4.2, 4.0, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="PipeVaultBackWall" type="CSGBox3D" parent="RoachMazeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 2.0, -10.2)
+use_collision = true
+size = Vector3(4.2, 4.0, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="VaultSewerPipe" type="Path3D" parent="RoachMazeZone"]
+curve = SubResource("Curve3D_VaultPipe")
+script = ExtResource("7_tube")
+tube_radius = 0.21
+entry_trigger_radius = 0.72
+
+[node name="PipeSign" type="Label3D" parent="RoachMazeZone"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.45, 2.1, -2.0)
+text = "SEALED DRAIN VAULT
+HOLD [Shift] AT PIPE TO FLOW!"
+font_size = 24
+modulate = Color(0.55, 0.96, 1, 1)
+
+[node name="FloodedChasmZone" type="Node3D" parent="."]
+
+[node name="ChasmPitWater" type="CSGBox3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3, -11.35)
+size = Vector3(8.6, 0.3, 2.2)
+material = SubResource("Mat_SewerWater")
+
+[node name="ChasmHazardTrigger" type="Area3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -11.35)
+collision_layer = 0
+collision_mask = 2
+
+[node name="HazardShape" type="CollisionShape3D" parent="FloodedChasmZone/ChasmHazardTrigger"]
+shape = SubResource("BoxShape3D_ChasmHazard")
+
+[node name="ChasmFarDeck" type="CSGBox3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -14.15)
+use_collision = true
+size = Vector3(8.6, 0.5, 3.8)
+material = SubResource("Mat_SewerFloor")
+
+[node name="ChasmLeftWall" type="CSGBox3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.0, -15.2)
+use_collision = true
+size = Vector3(0.5, 6.2, 10.6)
+material = SubResource("Mat_WetBrick")
+
+[node name="ChasmRightWall" type="CSGBox3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 2.0, -15.2)
+use_collision = true
+size = Vector3(0.5, 6.2, 10.6)
+material = SubResource("Mat_WetBrick")
+
+[node name="ChasmSign" type="Label3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -10.35)
+text = "SCALE-GATED CHASM (1.85 m)
+Grow >= 0.25 kg so RIGID BRIDGE [B] spans the gap!"
+font_size = 23
+modulate = Color(0.58, 0.96, 1, 1)
+
+[node name="RaisedCisternBlock" type="CSGBox3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -19.1)
+use_collision = true
+size = Vector3(8.6, 1.15, 6.2)
+material = SubResource("Mat_MossStone")
+
+[node name="CisternStealthPuddle" type="Area3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.15, -17.2)
+script = ExtResource("12_puddle")
+puddle_size = Vector2(2.2, 2.2)
+
+[node name="CisternCounterweightPlate" type="Area3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.15, -19.4)
+script = ExtResource("8_plate")
+plate_title = "Cistern Counterweight Plate"
+required_mass = 0.40
+latch_open = true
+
+[node name="CisternSecurityGate" type="CSGBox3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, -20.5)
+use_collision = true
+size = Vector3(7.8, 2.8, 0.35)
+material = SubResource("Mat_RustIron")
+
+[node name="CisternSign" type="Label3D" parent="FloodedChasmZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, -15.95)
+text = "RAISED BEETLE CISTERN (1.15 m)
+TOWER [E] + [W] Ledge Flow • Stun Armored Beetles [F/LMB] or Ambush!"
+font_size = 22
+modulate = Color(0.95, 0.9, 0.52, 1)
+
+[node name="RatWarrenZone" type="Node3D" parent="."]
+
+[node name="WarrenFloor" type="CSGBox3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -26.2)
+use_collision = true
+size = Vector3(8.6, 1.15, 8.2)
+material = SubResource("Mat_SewerFloor")
+
+[node name="WarrenStealthPuddle" type="Area3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.15, -23.6)
+script = ExtResource("12_puddle")
+puddle_size = Vector2(2.3, 2.2)
+
+[node name="WarrenLeftWall" type="CSGBox3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 3.2, -25.4)
+use_collision = true
+size = Vector3(0.5, 5.2, 10.2)
+material = SubResource("Mat_WetBrick")
+
+[node name="WarrenRightWall" type="CSGBox3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 3.2, -25.4)
+use_collision = true
+size = Vector3(0.5, 5.2, 10.2)
+material = SubResource("Mat_WetBrick")
+
+[node name="SteamShutoffValve" type="Node3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 2.35, -21.2)
+script = ExtResource("9_valve")
+valve_title = "Spring Sluice Wheel"
+
+[node name="SteamHazardJet" type="Area3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -21.35)
+script = ExtResource("10_steam")
+jet_active = true
+push_direction = Vector3(0, 0.35, 1)
+jet_size = Vector3(6.8, 2.4, 1.1)
+
+[node name="StormDrainGrate" type="Area3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -22.2)
+script = ExtResource("6_grate")
+grate_width = 7.6
+grate_height = 2.85
+bar_pitch = 0.36
+bar_radius = 0.032
+cross_depth = 1.2
+
+[node name="GrateSign" type="Label3D" parent="RatWarrenZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, -22.05)
+text = "IRON STORM GRATE — RAT WARREN (Need >= 0.90 kg!)
+Yank Sluice Wheel [F] • Strain Bars [Shift] • Dodge & Stun Lunging Rats!"
+font_size = 22
+modulate = Color(1, 0.72, 0.45, 1)
+
+[node name="SunlitEmergence" type="Node3D" parent="."]
+
+[node name="ShaftFloor" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -32.2)
+use_collision = true
+size = Vector3(5.2, 1.15, 4.8)
+material = SubResource("Mat_MossStone")
+
+[node name="ShaftWoodBarricade" type="StaticBody3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -30.15)
+script = ExtResource("11_plank")
+barricade_name = "Rotted Drain Barricade"
+min_mass_to_break = 0.85
+min_impact_speed = 8.5
+barrier_size = Vector3(3.6, 2.3, 0.26)
+
+[node name="ShaftFrontLeft" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 3.9, -30.2)
+use_collision = true
+size = Vector3(2.4, 5.5, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="ShaftFrontRight" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 3.9, -30.2)
+use_collision = true
+size = Vector3(2.4, 5.5, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="ShaftFrontUpper" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3, -30.2)
+use_collision = true
+size = Vector3(3.8, 2.7, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="ShaftBackWall" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, -34.2)
+use_collision = true
+size = Vector3(4.8, 5.5, 0.5)
+material = SubResource("Mat_WetBrick")
+
+[node name="ShaftLeftWall" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 3.9, -32.2)
+use_collision = true
+size = Vector3(0.5, 5.5, 4.2)
+material = SubResource("Mat_WetBrick")
+
+[node name="ShaftRightWall" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 3.9, -32.2)
+use_collision = true
+size = Vector3(0.5, 5.5, 4.2)
+material = SubResource("Mat_WetBrick")
+
+[node name="StreetDeckNorth" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, -37.6)
+use_collision = true
+size = Vector3(14.0, 0.5, 6.6)
+material = SubResource("Mat_StreetAsphalt")
+
+[node name="StreetDeckLeft" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6.4, -32.2)
+use_collision = true
+size = Vector3(4.8, 0.5, 4.4)
+material = SubResource("Mat_StreetAsphalt")
+
+[node name="StreetDeckRight" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 6.4, -32.2)
+use_collision = true
+size = Vector3(4.8, 0.5, 4.4)
+material = SubResource("Mat_StreetAsphalt")
+
+[node name="StreetDeckSouth" type="CSGBox3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, -28.0)
+use_collision = true
+size = Vector3(14.0, 0.5, 4.2)
+material = SubResource("Mat_StreetAsphalt")
+
+[node name="ManholeLid" type="RigidBody3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.72, -32.2)
+collision_layer = 1
+collision_mask = 1
+mass = 3.5
+
+[node name="LidShape" type="CollisionShape3D" parent="SunlitEmergence/ManholeLid"]
+shape = SubResource("CylinderShape3D_Lid")
+
+[node name="LidMesh" type="MeshInstance3D" parent="SunlitEmergence/ManholeLid"]
+mesh = SubResource("CylinderMesh_Lid")
+material_override = SubResource("Mat_RustIron")
+
+[node name="EmergenceTrigger" type="Area3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, -32.2)
+collision_layer = 0
+collision_mask = 2
+
+[node name="EmergenceShape" type="CollisionShape3D" parent="SunlitEmergence/EmergenceTrigger"]
+shape = SubResource("BoxShape3D_EmergenceTrig")
+
+[node name="ShaftSign" type="Label3D" parent="SunlitEmergence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -33.9)
+text = "SUNLIT EMERGENCE SHAFT (5.5 m)
+Grow >= 2.40 kg • WALL STICK [V] + SLINGSHOT [LMB]
+into the sunlight to burst the 3.5 kg Well Cover!"
+font_size = 24
+modulate = Color(1, 0.94, 0.58, 1)

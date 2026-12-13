@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://living/agent.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://living/models/ogre.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://living/models/ogre_lod1.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://living/models/ogre_lod2.glb" id="m2"]
+
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(1.484492,2.696400,0.954238)
+
+[node name="Ogre" type="CharacterBody3D"]
+script = ExtResource("logic")
+span = 3.21
+species = "Ogre"
+archetype = "folk"
+temperament = 0
+hover = false
+stride = 0.93
+max_health = 48
+power = 8
+floor_snap_length = 0.35310
+safe_margin = 0.003000
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.348200,0)
+shape = SubResource("hull")
+
+[node name="LOD0" parent="." instance=ExtResource("m0")]
+
+[node name="LOD1" parent="." instance=ExtResource("m1")]
+visible = false
+
+[node name="LOD2" parent="." instance=ExtResource("m2")]
+visible = false

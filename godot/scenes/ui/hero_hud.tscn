@@ -1,0 +1,138 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hero_hud.gd" id="1_hud"]
+
+[ext_resource type="Script" path="res://scripts/ui/upgrade_menu.gd" id="2_shop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.09, 0.1, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.88, 0.62, 0.65)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.1, 0.14, 0.16, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.95, 0.58, 0.14, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HeroHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopLeftPanel" type="PanelContainer" parent="."]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 358.0
+offset_bottom = 146.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="TopLeftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="TopLeftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TitleLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 1, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "MOTE  |  Tier: MOTE"
+
+[node name="TierLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "Stealth Status: UNNOTICED (Stealth)"
+
+[node name="ThreatBar" type="ProgressBar" parent="TopLeftPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+show_percentage = false
+
+[node name="MassLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Mass: 1.00 kg   |   Growth Over Time: ON (T)"
+
+[node name="VolumeLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 0.86, 1)
+theme_override_font_sizes/font_size = 14
+text = "Volume Conserved: 1.000 m^3  (W*H*D = 1.000 m^3)"
+
+[node name="DimsLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Size: 1.00W x 1.00H x 1.00D m"
+
+[node name="MorphLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Form: Balanced Cube"
+
+[node name="StatusLabel" type="Label" parent="TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.9, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+text = "Stomach: 0 digesting  |  Devoured: 0  |  Tentacles: 1"
+
+[node name="BottomRightControls" type="PanelContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -343.0
+offset_top = -210.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="BottomRightControls"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="ControlsText" type="Label" parent="BottomRightControls/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "U    Body upgrades"
+
+[node name="ShopLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="UpgradeMenu" type="Control" parent="ShopLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_shop")

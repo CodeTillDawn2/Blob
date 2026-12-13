@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/hero/gelatinous_hero.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/hero/blackwater_player.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/hero/blackwater_growth.gd" id="3"]
+
+[node name="Mote" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="GrowthController" parent="." index="3"]
+script = ExtResource("3")
+
