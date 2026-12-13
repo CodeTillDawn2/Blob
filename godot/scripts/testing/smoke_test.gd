@@ -258,15 +258,8 @@ func _run_tests() -> void:
 		await process_frame
 		await physics_frame
 		var gym_hero := gym.get_node("GelatinousHero") as GelatinousHero
-		var shop: Control = gym.get_node("HeroHUD/ShopLayer/UpgradeMenu")
-		shop.call("open_for", gym_hero)
-		if not paused or not shop.visible:
-			errors.append("Opening body upgrades should pause gameplay")
-		shop.call("_buy_selected")
-		shop.call("_buy_selected")
-		shop.call("_close")
-		if paused or gym_hero.growth.get_max_tentacles() != 3:
-			errors.append("Failed to buy two extra tentacles and resume")
+		if gym_hero.growth.get_max_tentacles() != 5 or gym_hero.growth.rank_of(&"splashdown") <= 0:
+			errors.append("Expected all abilities unlocked from the start in Test Gym")
 		await _frames(12)
 		Input.action_press("tentacle_attack")
 		await _frames(2)
@@ -312,31 +305,18 @@ func _check_hero(errors: Array[String]) -> void:
 	room.add_child(hero)
 	await _frames(15)
 	var growth := hero.growth
-	if growth.purchase(&"tentacles") or growth.purchase(&"unknown") or growth.get_max_tentacles() != 1:
-		errors.append("An unaffordable or unknown upgrade was accepted")
+	if growth.get_max_tentacles() != 5 or growth.rank_of(&"splashdown") <= 0 or growth.rank_of(&"reach") <= 0 or growth.rank_of(&"quick_draw") <= 0:
+		errors.append("Expected all hero abilities unlocked from the start")
+	if growth.purchase(&"tentacles") or growth.purchase(&"unknown"):
+		errors.append("Already-maxed or unknown upgrade should not be purchasable")
 	growth.add_mass(0.052)
-	if growth.purchase(&"tentacles"):
-		errors.append("Undigested mass should not be spendable")
 	growth.tick_growth(5.0)
-	if growth.get_max_tentacles() != 1 or growth.tier_after(&"tentacles") != "Micro-Mote":
-		errors.append("Tier gain should not grant a free tentacle or hide a tier loss")
-	if not growth.purchase(&"tentacles") or not is_equal_approx(growth.current_mass, 0.048) or not is_equal_approx(growth.target_mass, 0.048):
-		errors.append("Purchase did not take the full cost from current and target mass")
-	if growth.current_tier_index != 0 or growth.get_max_tentacles() != 2 or growth.purchase(&"tentacles"):
-		errors.append("Tier change, upgrade persistence, or increasing tier cost failed")
 	growth.remove_mass(0.002)
-	if growth.get_max_tentacles() != 2:
-		errors.append("Taking damage removed a paid ability")
-	var reach := hero.tentacles.get_reach()
-	growth.add_mass(0.06)
-	growth.tick_growth(5.0)
-	if not growth.purchase(&"reach") or growth.purchase(&"reach") or hero.tentacles.get_reach() < reach * 1.30:
-		errors.append("Long reach purchase did not improve reach exactly once")
-	if not growth.purchase(&"splashdown"):
-		errors.append("Failed to unlock Splashdown")
+	if growth.get_max_tentacles() != 5:
+		errors.append("Taking damage should not remove abilities")
 	await _frames(4)
 	if not is_equal_approx(hero.morph.get_actual_volume(), growth.get_volume()):
-		errors.append("Hero did not shrink to the mass left after buying abilities")
+		errors.append("Hero volume did not match growth volume")
 
 	var targets: Array[EdibleMorsel] = []
 	for x in [-0.35, 0.35]:
@@ -407,16 +387,10 @@ func _check_hero(errors: Array[String]) -> void:
 	if hero.velocity.y <= 0.0:
 		errors.append("Jump just after leaving a ledge was lost")
 	Input.action_release("jump_climb")
-	growth.add_mass(3.0)
-	growth.tick_growth(5.0)
-	for i in range(3):
-		growth.purchase(&"tentacles")
-	if growth.get_max_tentacles() != 5 or growth.purchase(&"tentacles") or not growth.purchase(&"quick_draw"):
-		errors.append("Tentacle cap or Quick draw purchase failed")
 	growth.reset_mass()
-	if not is_equal_approx(growth.current_mass, 0.008) or growth.get_max_tentacles() != 1 or growth.rank_of(&"splashdown") != 0:
-		errors.append("Run reset did not restore the starting body")
-	print("SMOKE: Checked upgrades, volley, aim cancel, jumping, dive and reset")
+	if not is_equal_approx(growth.current_mass, 0.008) or growth.get_max_tentacles() != 5 or growth.rank_of(&"splashdown") <= 0:
+		errors.append("Run reset did not restore the starting body with full kit")
+	print("SMOKE: Checked full kit, volley, aim cancel, jumping, dive and reset")
 	room.queue_free()
 	await process_frame
 	await process_frame

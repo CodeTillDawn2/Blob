@@ -66,14 +66,6 @@ func _capture() -> void:
 	hero = gym.get_node("GelatinousHero") as GelatinousHero
 	hero.growth.passive_growth_enabled = false
 	await _frames(33)
-	var shop: Control = gym.get_node("HeroHUD/ShopLayer/UpgradeMenu")
-	shop.call("open_for", hero)
-	await process_frame
-	await _shot("03-upgrades")
-	shop.call("_buy_selected")
-	shop.call("_close")
-	hero.growth.purchase(&"tentacles")
-	hero.growth.purchase(&"splashdown")
 	await _frames(18)
 	Input.action_press("slingshot_charge")
 	await _frames(37)
@@ -141,13 +133,7 @@ func _blackwater() -> void:
 	run.z = 1.55
 	level.started = true
 	level.build_lock()
-	await _frames(8)
-	level.shop.open_for(hero)
-	await process_frame
-	level.shop._buy_selected()
-	level.shop._buy_selected()
-	level.shop._close()
-	await _frames(8)
+	await _frames(12)
 	Input.action_press("tentacle_attack")
 	await _frames(2)
 	Input.action_release("tentacle_attack")

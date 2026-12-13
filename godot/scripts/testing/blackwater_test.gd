@@ -106,21 +106,13 @@ static func _actions(tree: SceneTree, errors: Array[String]) -> void:
 	var hero = level.hero
 	var growth: BlobGrowthController = hero.growth
 	await _frames(tree,3)
-	if growth.purchase(&"tentacles"):
-		errors.append("Blackwater allowed spending the starting droplet")
+	if growth.get_max_tentacles() != 5 or not run.splash_unlocked or growth.rank_of(&"reach") <= 0 or growth.rank_of(&"quick_draw") <= 0:
+		errors.append("Blackwater should start with all abilities unlocked")
 	run.lock = 1
 	run.z = 1.7
 	level.started = true
 	level.build_lock()
 	await _frames(tree,2)
-	var before := run.size_cm()
-	level.shop.open_for(hero)
-	level.shop._buy_selected()
-	level.shop._buy_selected()
-	level.shop._close()
-	await _frames(tree,5)
-	if not run.size_cm() < before or growth.get_max_tentacles() != 3 or not is_equal_approx(run.full_kg()-run.spent_kg,growth.current_mass):
-		errors.append("Blackwater shop failed to shrink the actual player")
 	Input.action_press("tentacle_attack")
 	await _frames(tree,2)
 	Input.action_release("tentacle_attack")
@@ -128,8 +120,6 @@ static func _actions(tree: SceneTree, errors: Array[String]) -> void:
 	if run.eaten != 3 or run.taken.count(true) != 3:
 		errors.append("Blackwater volley did not reel in three distinct meals")
 	await _frames(tree,28)
-	if not growth.purchase(&"splashdown") or not growth.purchase(&"quick_draw"):
-		errors.append("Blackwater failed to unlock dive and quick draw")
 	Input.action_press("jump_climb")
 	await _frames(tree,9)
 	Input.action_release("jump_climb")
@@ -179,23 +169,15 @@ static func _actions(tree: SceneTree, errors: Array[String]) -> void:
 	run.z = 47.0
 	level.build_lock()
 	await _frames(tree,2)
-	if not growth.purchase(&"reach"):
-		errors.append("Blackwater long reach purchase failed")
 	Input.action_press("move_forward")
-	await _frames(tree,28)
-	if run.won:
-		errors.append("Blackwater accepted an undersized finish")
-	Input.action_press("toggle_passive_growth")
-	await _frames(tree,2)
-	Input.action_release("toggle_passive_growth")
-	for i in 290:
+	for i in 120:
 		if run.won:
 			break
 		await tree.physics_frame
 	Input.action_release("move_forward")
 	if not run.won or not is_equal_approx(run.size_cm(),30.48):
-		errors.append("Late purchases should still allow a one-foot finish")
-	print("Blackwater controls checked mass, volley, dive, launch, valve, plate and final regrowth")
+		errors.append("Final lock should allow a one-foot finish")
+	print("Blackwater controls checked full kit, volley, dive, launch, valve, plate and finish")
 	level.queue_free()
 	await tree.process_frame
 	await tree.process_frame

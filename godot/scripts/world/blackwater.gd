@@ -179,14 +179,6 @@ func build_lock() -> void:
 			# Preserve authored centimetres, with a limit for unusually large forage.
 			prey.scale = Vector3.ONE * minf(100.0*run.units_per_cm(), 1.1/bounds[bounds.max_axis_index()])
 			prey.position.y = -0.40 + 0.5*prey.scale.y*bounds.y
-		var ring := MeshInstance3D.new()
-		var torus := TorusMesh.new()
-		torus.inner_radius = 0.54
-		torus.outer_radius = 0.605
-		torus.material = material(GOLD,1.8)
-		ring.mesh = torus
-		meal.add_child(ring)
-		ring.position.y = -0.38
 	for i in 3:
 		var bar := Node3D.new()
 		chamber.add_child(bar)
@@ -262,9 +254,6 @@ func build_hud() -> void:
 		var bg := StyleBoxFlat.new()
 		bg.bg_color = ink
 		surface.add_theme_stylebox_override("normal",bg)
-	shop = preload("res://scripts/ui/upgrade_menu.gd").new()
-	ui.add_child(shop)
-	shop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func _ring(parent: Node3D, at: Vector3, radius: float, color: Color) -> MeshInstance3D:
@@ -381,8 +370,8 @@ func guidance() -> String:
 		return "Feeding shoal   /   Aim near the center and tap " + key("F","X") + " to grab up to %d at once" % hero.growth.get_max_tentacles()
 	for n in 5:
 		if not run.taken[n] and run.food_z(n) >= run.z - 0.9:
-			return "Eat the gold-ringed prey    /    %d more to open the gate" % (3-run.eaten)
-	return "Backtrack for missed prey   /   Follow the gold rings behind you"
+			return "Eat nearby prey    /    %d more to open the gate" % (3-run.eaten)
+	return "Backtrack for remaining prey behind you"
 
 
 func refresh(dt: float = 1.0/60.0) -> void:
@@ -402,8 +391,7 @@ func refresh(dt: float = 1.0/60.0) -> void:
 		if meals[i].has_meta("reeling"):
 			continue
 		meals[i].visible = run.food_available(i)
-		meals[i].rotation.y = t*1.15+i
-		meals[i].position = Vector3(run.food_x(i), 0.52 + 0.07*sin(t*3.+i), -run.food_z(i))
+		meals[i].position = Vector3(run.food_x(i), 0.52, -run.food_z(i))
 	for i in 3:
 		if run.kind(i) in ["G","S"]:
 			bars[i].position.x = run.gap(i)
@@ -417,17 +405,16 @@ func refresh(dt: float = 1.0/60.0) -> void:
 	clock.text = "LOCK   %02d / 40        %02d:%02d" % [run.lock+1,int(t/60.),int(t)%60]
 	track.size.x = 1280.*(run.lock+run.z/Run.LENGTH)/Run.LOCKS
 	hint.text = guidance()
-	var buy := "Upgrades available" if hero.growth.has_affordable_upgrade() else "Body upgrades"
-	controls.text = "%s   %s       •       %s   Tentacles ×%d       •       %s   Jump       •       %s   %s       •       %s   Controls" % [key("U","D-pad Up"),buy,key("F","X"),hero.growth.get_max_tentacles(),key("Space","A"),key("C","B"),"Dive" if run.splash_unlocked and run.height > 0 else "Flatten",key("Esc","Start")]
+	controls.text = "%s   Tentacles ×%d       •       %s   Jump       •       %s   %s       •       %s   Controls" % [key("F","X"),hero.growth.get_max_tentacles(),key("Space","A"),key("C","B"),"Dive" if run.splash_unlocked and run.height > 0 else "Flatten",key("Esc","Start")]
 	if hero.selected_form != &"":
 		var form := str(hero.selected_form).trim_prefix("morph_").replace("_"," ").capitalize()
-		controls.text = "%s   •   %s  Relax       •       %s  %s       •       %s  Tentacles ×%d       •       %s  Controls" % [form,key("R","D-pad Left"),key("U","D-pad Up"),buy,key("F","X"),hero.growth.get_max_tentacles(),key("Esc","Start")]
+		controls.text = "%s   •   %s  Relax       •       %s  Tentacles ×%d       •       %s  Controls" % [form,key("R","D-pad Left"),key("F","X"),hero.growth.get_max_tentacles(),key("Esc","Start")]
 	banner.visible = paused or run.won
 	hero.victory_open = banner.visible
 	banner.text = "BLACKWATER     /     Paused" if paused else "DAYLIGHT     /     1 ft × 1 ft × 1 ft\n120 meals    •    %02d:%02d    •    %s to replay" % [int(t/60.),int(t)%60,key("R","Back")]
 	pause_guide.visible = paused
 	if paused:
-		pause_guide.text = "Tap a form to keep it. Tap again or use " + key("R","D-pad Left") + " to relax.\n\n" + key("WASD   Move      Space   Jump / kick      C   Flatten / dive      Shift   Slip\nE   Tower      V   Cling      B   Bridge      Q / Z   Sculpt      R in play   Relax\nF   Grab / operate      Tab   Pick up      X   Drop / hold to throw      LMB or H   Launch\nRMB   Orbit      Wheel   Zoom      U   Body upgrades      T   Regrow\n\nEsc   Resume       R   Restart       F1   Sewer Escape       F2   Sandbox","Left stick   Move      A   Jump / kick      B   Flatten / dive      LB   Slip\nY   Tower      RB   Cling      D-pad Right   Bridge      D-pad Left   Relax\nX   Grab / operate      D-pad Down   Pick up      LT   Drop / throw      RT   Launch\nRight stick   Orbit / aim      R3   Zoom      D-pad Up   Upgrades      Y in shop   Regrow\n\nStart   Resume       Back   Restart")
+		pause_guide.text = "Tap a form to keep it. Tap again or use " + key("R","D-pad Left") + " to relax.\n\n" + key("WASD   Move      Space   Jump / kick      C   Flatten / dive      Shift   Slip\nE   Tower      V   Cling      B   Bridge      Q / Z   Sculpt      R in play   Relax\nF   Grab / operate      Tab   Pick up      X   Drop / hold to throw      LMB or H   Launch\nRMB   Orbit      Wheel   Zoom      T   Regrow\n\nEsc   Resume       R   Restart       F1   Sewer Escape       F2   Sandbox","Left stick   Move      A   Jump / kick      B   Flatten / dive      LB   Slip\nY   Tower      RB   Cling      D-pad Right   Bridge      D-pad Left   Relax\nX   Grab / operate      D-pad Down   Pick up      LT   Drop / throw      RT   Launch\nRight stick   Orbit / aim      R3   Zoom\n\nStart   Resume       Back   Restart")
 
 
 func _physics_process(dt: float) -> void:

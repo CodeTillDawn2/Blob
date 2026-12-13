@@ -49,9 +49,7 @@ func update_telemetry(t: Dictionary) -> void:
 	tier_label.text = "%s    •    %d%% visible    •    %d tentacle%s" % [
 		stealth, visible_pct, t["max_tentacles"], "" if t["max_tentacles"] == 1 else "s"]
 	threat_bar.value = visible_pct
-	var shortcut := "D-pad up" if pad else "U"
-	mass_label.text = "[%s]  Body upgrades     %s" % [shortcut, "•   Available" if t["upgrade_available"] else ""]
-	mass_label.modulate = Color("87f8d5") if t["upgrade_available"] else Color("bdd9d4")
+	mass_label.visible = false
 	morph_label.text = _action_hint(t, pad)
 	var cargo: PackedStringArray = t["carried_names"]
 	status_label.visible = _details or t["engulfed_count"] > 0 or not cargo.is_empty()

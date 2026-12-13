@@ -107,6 +107,10 @@ var total_prey_digested: int = 0
 func initialize(p_stats: BlobStatsResource) -> void:
 	stats = p_stats
 	_ranks.clear()
+	# Unlock every ability from the start while testing; upgrade progression comes later.
+	for ability: StringName in UPGRADES:
+		var costs: Array = UPGRADES[ability]["costs"]
+		_ranks[ability] = costs.size()
 	current_mass = maxf(0.005, stats.starting_mass)
 	target_mass = current_mass
 	passive_growth_enabled = stats.passive_growth_enabled

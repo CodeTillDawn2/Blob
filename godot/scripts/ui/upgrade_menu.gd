@@ -80,12 +80,7 @@ func _toggle_growth() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not visible:
-		if event.is_action_pressed("open_upgrades") and not get_tree().paused:
-			var hero := get_tree().get_first_node_in_group("player") as GelatinousHero
-			if hero != null and not hero.victory_open:
-				hero.using_gamepad = event is InputEventJoypadButton
-				open_for(hero)
-				get_viewport().set_input_as_handled()
+		# Upgrades are disabled while testing with all abilities unlocked from the start.
 		return
 
 	get_viewport().set_input_as_handled()

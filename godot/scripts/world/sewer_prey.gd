@@ -121,7 +121,7 @@ func _ready() -> void:
 		angular_damp = 5.0
 	_build_visual_model()
 	_build_speck_proxy()
-	_build_status_ring()
+	# Floor status rings omitted to keep prey natural and un-gamified.
 	_build_vision_cone()
 	_build_alert_label()
 	_build_acid_fizz_particles()
@@ -813,6 +813,7 @@ func _build_status_ring() -> void:
 	_status_ring_mat.emission = Color(0.25, 1.0, 0.65)
 	_status_ring_mat.emission_energy_multiplier = 1.5
 	_status_ring.material_override = _status_ring_mat
+	_status_ring.visible = false
 	add_child(_status_ring)
 
 
